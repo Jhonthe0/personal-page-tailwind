@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+	color-scheme: light;
+	--page-bg: #f7fafc;
+	--page-text: #0f172a;
+	--page-muted: #475569;
+	--heading: #020617;
+	--panel-bg: rgba(255, 255, 255, 0.82);
+	--panel-border: rgba(15, 23, 42, 0.08);
+	--panel-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+	--chip-bg: rgba(15, 23, 42, 0.05);
+	--chip-text: #0f172a;
+	--nav-bg: rgba(247, 250, 252, 0.78);
+}
+
+html.dark {
+	color-scheme: dark;
+	--page-bg: #020617;
+	--page-text: #e2e8f0;
+	--page-muted: #cbd5e1;
+	--heading: #ffffff;
+	--panel-bg: rgba(15, 23, 42, 0.72);
+	--panel-border: rgba(255, 255, 255, 0.08);
+	--panel-shadow: 0 20px 60px rgba(2, 6, 23, 0.35);
+	--chip-bg: rgba(255, 255, 255, 0.05);
+	--chip-text: #e2e8f0;
+	--nav-bg: rgba(2, 6, 23, 0.7);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background: var(--page-bg);
+	color: var(--page-text);
+	font-family: 'Inter', sans-serif;
+	transition: background-color 220ms ease, color 220ms ease;
+}
+
+.font-display {
+	font-family: 'Space Grotesk', sans-serif;
+}
+
+.theme-shell {
+	background:
+		radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
+		radial-gradient(circle at top right, rgba(251, 191, 36, 0.12), transparent 24%),
+		radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.12), transparent 26%),
+		var(--page-bg);
+}
+
+.theme-heading {
+	color: var(--heading);
+}
+
+.theme-body {
+	color: var(--page-muted);
+}
+
+.theme-muted {
+	color: var(--page-muted);
+}
+
+nav {
+	background: var(--nav-bg);
+	backdrop-filter: blur(18px);
+}
+
+.panel {
+	border: 1px solid var(--panel-border);
+	background: var(--panel-bg);
+	box-shadow: var(--panel-shadow);
+	backdrop-filter: blur(18px);
+}
+
+.section-kicker {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	color: rgb(125, 211, 252);
+}
+
+.section-title {
+	font-family: 'Space Grotesk', sans-serif;
+	font-size: clamp(1.5rem, 2vw, 2rem);
+	font-weight: 700;
+	color: var(--heading);
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 9999px;
+	border: 1px solid rgba(125, 211, 252, 0.18);
+	background: var(--chip-bg);
+	padding: 0.55rem 0.9rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--chip-text);
+}
+
+.timeline-item {
+	border-bottom: 1px solid var(--panel-border);
+	padding-bottom: 1rem;
+}
+
+.timeline-year {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: rgb(125, 211, 252);
+}
+
+.timeline-title {
+	margin-top: 0.5rem;
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--heading);
+}
+
+.timeline-text {
+	margin-top: 0.35rem;
+	color: var(--page-muted);
+	line-height: 1.6;
+}
+
+.project-card {
+	border-radius: 1.5rem;
+	border: 1px solid var(--panel-border);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45));
+	padding: 1.4rem;
+	transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+html.dark .project-card {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03));
+}
+
+.project-card:hover {
+	transform: translateY(-4px);
+	border-color: rgba(125, 211, 252, 0.32);
+	background: linear-gradient(180deg, rgba(34, 211, 238, 0.14), rgba(255, 255, 255, 0.03));
+}
+
+.project-tag {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	color: rgb(125, 211, 252);
+}
+
+.project-title {
+	margin-top: 0.75rem;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--heading);
+}
+
+.project-text {
+	margin-top: 0.5rem;
+	font-size: 0.95rem;
+	line-height: 1.65;
+	color: var(--page-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
